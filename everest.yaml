@@ -1,0 +1,6 @@
+- Name: FlockOfTheFlower
+  Version: 0.1.0
+  DLL: bin/FlockOfTheFlower.dll
+  Dependencies:
+    - Name: EverestCore
+      Version: 1.5935.0
