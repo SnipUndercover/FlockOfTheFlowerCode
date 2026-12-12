@@ -9,6 +9,8 @@ internal class PinkShopCutscene(Player player, PinkNpc pink) : CutsceneEntity
 {
     private const string MoveHeartFlag = "testmove";
 
+    private bool MovementCompleted;
+
     public override void OnBegin(Level level)
         => Add(new Coroutine(Cutscene(level)));
 
@@ -75,6 +77,7 @@ internal class PinkShopCutscene(Player player, PinkNpc pink) : CutsceneEntity
         yield return 0.45f;
 
         yield return player.DummyWalkTo(450, speedMultiplier: 0.7f);
+        MovementCompleted = true;
         yield return 0.9f;
 
         player.Facing = Facings.Right;
@@ -83,8 +86,9 @@ internal class PinkShopCutscene(Player player, PinkNpc pink) : CutsceneEntity
 
     public override void OnEnd(Level level)
     {
-        player.MoveToX(450);
         player.StateMachine.State = Player.StNormal;
+        if (!MovementCompleted)
+            player.MoveToX(450);
         level.Session.SetFlag(PinkNpc.CutsceneCompleteFlag);
         if (!WasSkipped)
             return;
